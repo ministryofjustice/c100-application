@@ -4,6 +4,9 @@ Grover.configure do |config|
     display_header_footer: true,
     print_background: true,
     header_template: '.',
+    display_url: Rails.application.routes.default_url_options.then do |options|
+      "#{options[:protocol] || 'https'}://#{options[:host] || 'localhost'}"
+    end,
     margin: {
       top: '40px',
       left: '40px',
