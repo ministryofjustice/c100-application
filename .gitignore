@@ -40,3 +40,6 @@ vendor/bundle/
 # Ignore Claude AI files
 CLAUDE.md
 .claude/
+# Yarn 4: commit only the release file
+.yarn/*
+!.yarn/releases
