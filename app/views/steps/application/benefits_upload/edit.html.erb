@@ -37,12 +37,11 @@
 
       <%= multi_document_upload_field(f, @form_object.document_key, label_text: t('.attach_document_html'),
         paragraph_text: t('.upload_explanation_html')) %>
-      <div id="uploaded-documents-container">
-        <%= display_current_documents(@form_object.document_key) %>
-      </div>
-
       <%= f.continue_button %>
-  <% end %>
+    <% end %>
+    <div id="uploaded-documents-container">
+      <%= display_current_documents(@form_object.document_key) %>
+    </div>
 
 
   </div>
