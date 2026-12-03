@@ -7,6 +7,7 @@ import './modules/disable-enter-key';
 import './modules/pdf-status';
 import './pages/approx-dob';
 import './pages/validate-file-size';
+import './pages/handleFileUpload';
 import './utils/set-input-filter';
 
 // Initialize all modules when DOM is ready
