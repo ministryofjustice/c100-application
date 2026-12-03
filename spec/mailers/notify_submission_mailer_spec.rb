@@ -104,6 +104,12 @@ RSpec.describe NotifySubmissionMailer, type: :mailer do
         name: existing_court_order_file_key,
         collection_ref: '123'
       }) }
+      let(:benefits_evidence_key) { '39d2bFDf912has3gD' }
+      let(:benefits_evidence) { Document.new({
+        name: benefits_evidence_key,
+        collection_ref: '123'
+      }) }
+
 
       before do
         allow_any_instance_of(C100Application).to receive(
@@ -114,7 +120,8 @@ RSpec.describe NotifySubmissionMailer, type: :mailer do
           and_return({ miam_certificate: [miam_certificate],
                        draft_consent_order: [draft_consent_order],
                        exemption: [exemption],
-                       existing_court_order: [existing_court_order]
+                       existing_court_order: [existing_court_order],
+                       benefits_evidence: [benefits_evidence],
                      })
       end
 
@@ -159,6 +166,10 @@ RSpec.describe NotifySubmissionMailer, type: :mailer do
           link_to_existing_court_order:
             download_token_url(c100_application.download_tokens.find_by(
               key: existing_court_order_file_key).token),
+          has_benefits_evidence: true,
+          link_to_benefits_evidence:
+            download_token_url(c100_application.download_tokens.find_by(
+              key: benefits_evidence_key).token),
         })
       end
     end
@@ -203,6 +214,8 @@ RSpec.describe NotifySubmissionMailer, type: :mailer do
           link_to_exemption: '',
           has_existing_court_order: false,
           link_to_existing_court_order: '',
+          has_benefits_evidence: false,
+          link_to_benefits_evidence: '',
         })
       end
     end
