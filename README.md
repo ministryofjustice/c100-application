@@ -17,7 +17,7 @@ You don't need to configure Notify or Auth0 at this point.
 
 ## Update existing frontend libraries
 ```
-yarn upgrade --latest
+yarn up '*'
 ```
 
 ## CSS + JS updates

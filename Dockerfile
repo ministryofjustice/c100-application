@@ -58,7 +58,7 @@ RUN bundle install
 ENV PHUSION=true
 
 COPY . /usr/src/app
-RUN yarn install --check-files
+RUN yarn install --immutable
 
 ENV RDS_COMBINED_CA_BUNDLE=/usr/src/app/config/rds-combined-ca-bundle.pem
 ADD https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem $RDS_COMBINED_CA_BUNDLE

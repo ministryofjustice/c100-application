@@ -63,7 +63,7 @@ jobs:
             bundle config set --local path 'vendor/bundle'
             bundle config set --local frozen true
             bundle install --jobs=4 --retry=3
-            yarn install --check-files
+            yarn install --immutable
             bundle exec rails assets:precompile
 
       - save_cache:
