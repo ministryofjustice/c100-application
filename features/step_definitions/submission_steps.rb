@@ -26,6 +26,11 @@ And(/^I pay using Help With Fees with reference "([^"]*)"$/) do |reference|
   application_payment_page.pay_by_help_with_fees(reference)
 end
 
+Then(/^I should be taken to the benefit upload page$/) do
+  expect(benefit_upload_page).to be_displayed
+  expect(benefit_upload_page.content).to have_header
+end
+
 Then(/^I should be taken to the reason for application page$/) do
   expect(application_details_page).to be_displayed
   expect(application_details_page.content).to have_header
