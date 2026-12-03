@@ -526,10 +526,6 @@ def application_payment_page
   @application_payment_page ||= ApplicationPaymentPage.new
 end
 
-def benefit_upload_page
-  @benefit_upload_page ||= BenefitUploadPage.new
-end
-
 def cya_page
   @cya_page ||= CYAPage.new
 end
