@@ -51,9 +51,6 @@ Feature: Testing C100 end to end
     Then I should be taken to the application submission page
     When I submit the application with email "john@gmail.com"
     And I pay using Help With Fees with reference "HWF-123-456"
-    Then I should be taken to the benefit upload page
-    Then I upload a document using the file uploader
-    Then I click the "Continue" button
     Then I should be taken to the Check Your Answers page
     And I should see they have made an application related to a child arrangements order, prohibited steps order, specific issue order, or to change or end an existing order
     And I should see the children "aren't" involved in any emergency protection, care of proceedings
@@ -168,9 +165,6 @@ Feature: Testing C100 end to end
     Then I should be taken to the application submission page
     And I submit the application with email "john@gmail.com"
     And I pay using Help With Fees with reference "HWF-123-456"
-    Then I should be taken to the benefit upload page
-    Then I upload a document using the file uploader
-    Then I click the "Continue" button
     Then I should be taken to the Check Your Answers page
     And I should see they have made an application related to a child arrangements order, prohibited steps order, specific issue order, or to change or end an existing order
     And I should see the children "aren't" involved in any emergency protection, care of proceedings
@@ -267,9 +261,6 @@ Feature: Testing C100 end to end
     Then I should be taken to the application submission page
     When I submit the application with email "john@gmail.com"
     And I pay using Help With Fees with reference "HWF-123-456"
-    Then I should be taken to the benefit upload page
-    Then I upload a document using the file uploader
-    Then I click the "Continue" button
     Then I should be taken to the Check Your Answers page
     And I should see they have made an application related to a child arrangements order, prohibited steps order, specific issue order, or to change or end an existing order
     And I should see the children "aren't" involved in any emergency protection, care of proceedings
@@ -388,9 +379,6 @@ Feature: Testing C100 end to end
     Then I should be taken to the application submission page
     When I submit the application with email "jane_doe@gmail.com"
     And I pay using Help With Fees with reference "HWF-123-456"
-    Then I should be taken to the benefit upload page
-    Then I upload a document using the file uploader
-    Then I click the "Continue" button
     Then I should be taken to the Check Your Answers page
     And I should see they have made an application related to a child arrangements order, prohibited steps order, specific issue order, or to change or end an existing order
     And I should see the children "aren't" involved in any emergency protection, care of proceedings
@@ -501,9 +489,6 @@ Feature: Testing C100 end to end
     Then I should be taken to the application submission page
     When I submit the application with email "john@gmail.com"
     And I pay using Help With Fees with reference "HWF-123-456"
-    Then I should be taken to the benefit upload page
-    Then I upload a document using the file uploader
-    Then I click the "Continue" button
     Then I should be taken to the Check Your Answers page
     And I should see they have made an application related to a child arrangements order, prohibited steps order, specific issue order, or to change or end an existing order
     And I should see the children "are" involved in any emergency protection, care of proceedings
@@ -619,9 +604,6 @@ Feature: Testing C100 end to end
     Then I should be taken to the application submission page
     And I submit the application with email "june@gmail.com"
     And I pay using Help With Fees with reference "HWF-123-456"
-    Then I should be taken to the benefit upload page
-    Then I upload a document using the file uploader
-    Then I click the "Continue" button
     Then I should be taken to the Check Your Answers page
     And I should see they have made a consent order application
     And I should see the children "are" involved in any emergency protection, care of proceedings
@@ -733,9 +715,6 @@ Feature: Testing C100 end to end
     Then I should be taken to the application submission page
     When I submit the application with email "john@gmail.com"
     And I pay using Help With Fees with reference "HWF-123-456"
-    Then I should be taken to the benefit upload page
-    Then I upload a document using the file uploader
-    Then I click the "Continue" button
     Then I should be taken to the Check Your Answers page
     And I should see they have made an application related to a child arrangements order, prohibited steps order, specific issue order, or to change or end an existing order
     And I should see the children "aren't" involved in any emergency protection, care of proceedings
