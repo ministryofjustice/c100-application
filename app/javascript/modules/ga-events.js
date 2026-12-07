@@ -85,7 +85,7 @@ moj.Modules.gaEvents = {
                     self.sendAnalyticsEvent(eventData, options);
                 });
             } else {
-                $form.unbind('submit').trigger('submit');
+                self.submitForm($form);
             }
         });
     },
@@ -121,7 +121,7 @@ moj.Modules.gaEvents = {
                     self.sendAnalyticsEvent(eventData, options);
                 });
             } else {
-                $form.unbind('submit').trigger('submit'); // [3]
+                self.submitForm($form); // [3]
             }
         });
     },
@@ -300,7 +300,7 @@ moj.Modules.gaEvents = {
             hitCallback: self.createFunctionWithTimeout(function () {
                 if (opts.actionType) {
                     if (opts.actionType === 'form') {
-                        opts.actionValue.unbind('submit').trigger('submit');
+                        self.submitForm(opts.actionValue);
                     } else if (opts.actionType === 'link') {
                         if (opts.actionValue.attr('target')) {
                             window.open(opts.actionValue.attr('href'), opts.actionValue.attr('target'));
@@ -311,6 +311,17 @@ moj.Modules.gaEvents = {
                 }
             })
         });
+    },
+
+    // A form with both radios and checkboxes has more than one submit handler,
+    // and each of them ends up here, so make sure we only submit it once.
+    submitForm: function ($form) {
+        if ($form.data('ga-submitted')) {
+            return;
+        }
+
+        $form.data('ga-submitted', true);
+        $form.unbind('submit').trigger('submit');
     },
 
     normaliseCheckboxAttribute: function(attrName) {
