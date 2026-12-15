@@ -207,7 +207,7 @@ module C100App
     end
 
     def eligable_court # rubocop:disable Metrics/MethodLength
-      if TrancheOneRollout.changes_apply?
+      if TrancheTwoRollout.changes_apply?
         c100_application.court.id.in? %w[
           swansea-civil-justice-centre
           kingston-upon-hull-combined-court-centre
@@ -232,6 +232,21 @@ module C100App
           wrexham-county-and-family--court
           wrexham-county-and-family-court
           barnet-civil-and-family-courts-centre
+          swindon-combined-court
+          central-family-court
+          leeds-combined-court-centre
+          manchester-civil-justice-centre-civil-and-family-courts
+          worcester-combined-court
+          birmingham-civil-and-family-justice-centre
+          stoke-on-trent-combined-court
+          oxford-combined-court-centre
+          reading-county-court-and-family-court
+          guildford-county-court-and-family-court
+          brighton-county-court
+          luton-justice-centre
+          bristol-civil-and-family-justice-centre
+          gloucester-and-cheltenham-county-and-family-court
+          taunton-crown-county-and-family-court
         ]
       else
         c100_application.court.id.in? %w[
@@ -241,6 +256,23 @@ module C100App
           wolverhampton-combined-court-centre
           chelmsford-county-and-family-court
           chelmsford-magistrates-court-and-family-court
+          west-london-family-court
+          sheffield-designated-family-court
+          sheffield-combined-court-centre
+          derby-combined-court-centre
+          nottingham-county-court-and-family-court
+          medway-chatham-magistrates-court-and-family-court
+          medway-county-court-and-family-court
+          bournemouth-and-poole-county-court-and-family-court
+          portsmouth-combined-court-centre
+          southampton-combined-court-centre
+          basingstoke-law-courts
+          cardiff-civil-and-family-justice-centre
+          newport-south-wales-county-court-and-family-court
+          caernarfon-justice-centre
+          wrexham-county-and-family--court
+          wrexham-county-and-family-court
+          barnet-civil-and-family-courts-centre
         ]
       end
     end # rubocop:enable Metrics/MethodLength
