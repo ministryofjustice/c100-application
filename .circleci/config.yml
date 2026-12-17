@@ -268,7 +268,7 @@ workflows:
           filters:
             branches:
               only:
-                - /^gem-updates-v5$/
+                - /^test-deploy-to-demo$/
       - deploy_image_to_dev:
           name: deploy-dev-live
           env_name: dev
@@ -277,7 +277,7 @@ workflows:
           filters:
             branches:
               only:
-                - /^gem-updates-v5$/
+                - /^test-deploy-to-demo$/
       ### staging ###
       - build_and_push_image:
           name: build-staging
