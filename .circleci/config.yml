@@ -134,13 +134,14 @@ jobs:
                     deployment/c100-application-sidekiq-<< parameters.env_name >> \
                     sidekiq="${ECR_ENDPOINT}/${GITHUB_TEAM_NAME_SLUG}/${CIRCLE_PROJECT_REPONAME}-dev:${CIRCLE_SHA1}"
 
-            kubectl set image -n c100-application-<< parameters.env_name >> \
-                    cronjob/c100-application-cronjob-payments-<< parameters.env_name >> \
-                    cronjob-payments-mop-up="${ECR_ENDPOINT}/${GITHUB_TEAM_NAME_SLUG}/${CIRCLE_PROJECT_REPONAME}-dev:${CIRCLE_SHA1}"
-
             kubectl annotate -n c100-application-<< parameters.env_name >> \
                     deployment/c100-application-deployment-<< parameters.env_name >> \
                     kubernetes.io/change-cause="${BUILD_DATE} set image ${CIRCLE_PROJECT_REPONAME}:${CIRCLE_SHA1} via CircleCI"
+
+            # patch, not "set image": the kubectl in this container is too old to know batch/v1 cronjobs
+            kubectl patch cronjob -n c100-application-<< parameters.env_name >> \
+                    c100-application-cronjob-payments-<< parameters.env_name >> --type=json \
+                    -p "[{\"op\": \"replace\", \"path\": \"/spec/jobTemplate/spec/template/spec/containers/0/image\", \"value\": \"${ECR_ENDPOINT}/${GITHUB_TEAM_NAME_SLUG}/${CIRCLE_PROJECT_REPONAME}-dev:${CIRCLE_SHA1}\"}]"
 
 
   build_and_push_image:
